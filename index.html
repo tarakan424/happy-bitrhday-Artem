@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>З Днем Народження, Артем! 🎉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81, #7c3aed);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease infinite;
+      color: white;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .stars::before,
+    .stars::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px);
+      background-size: 120px 120px, 180px 180px, 240px 240px;
+      animation: starsMove 30s linear infinite;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    .stars::after {
+      animation-duration: 45s;
+      opacity: 0.15;
+    }
+
+    @keyframes starsMove {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-120px); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 30px 20px 10px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+      font-size: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: #ddd6fe;
+      max-width: 800px;
+      margin: 0 auto 25px;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    .age-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 30px 0 40px;
+    }
+
+    .age-card {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .age-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    .age-card h3 {
+      font-size: 1rem;
+      color: #c4b5fd;
+      margin-bottom: 10px;
+    }
+
+    .age-card p {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .selection {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin: 25px 0 35px;
+    }
+
+    .choice-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 28px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-align: center;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.38);
+    }
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .choice-card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .choice-card p {
+      color: #ddd6fe;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #f59e0b, #facc15);
+      color: #111827;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 14px 28px rgba(245, 158, 11, 0.45);
+    }
+
+    .btn.secondary {
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      color: white;
+      box-shadow: 0 8px 20px rgba(96, 165, 250, 0.35);
+    }
+
+    .btn.secondary:hover {
+      box-shadow: 0 14px 28px rgba(96, 165, 250, 0.45);
+    }
+
+    .btn.locked {
+      background: linear-gradient(135deg, #6b7280, #9ca3af);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(107, 114, 128, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 30px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.32);
+      margin-bottom: 28px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .panel h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .panel .lead {
+      text-align: center;
+      color: #ddd6fe;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .letter {
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 24px;
+      padding: 24px;
+      line-height: 1.9;
+      font-size: 1.08rem;
+      color: #f8fafc;
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.04);
+    }
+
+    .letter p {
+      margin-bottom: 14px;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .fact {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: 18px;
+      transition: 0.25s ease;
+    }
+
+    .fact:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.14);
+    }
+
+    .fact h4 {
+      color: #fde68a;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .fact p {
+      color: #e5e7eb;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .warning-box {
+      margin-top: 18px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      font-weight: 700;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .poem {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      text-align: center;
+      font-size: 1.12rem;
+      line-height: 1.9;
+      color: #fef3c7;
+      font-weight: 700;
+      white-space: pre-line;
+    }
+
+    .back-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #c4b5fd;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.5; }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+        .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 999;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #22c55e, #86efac);
+      color: #052e16;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
+      transition: 0.25s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.45);
+    }
+
+    .music-btn.playing {
+      background: linear-gradient(135deg, #ef4444, #fca5a5);
+      color: white;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35);
+    }
+
+    .music-prompt {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .music-prompt-box {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .music-prompt-box h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: #fef3c7;
+    }
+
+    .music-prompt-box p {
+      color: #ddd6fe;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .music-prompt-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+        .party-btn {
+      position: fixed;
+      top: 18px;
+      right: 240px;
+      z-index: 999;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #a78bfa, #f9a8d4);
+      color: #3b0764;
+      box-shadow: 0 10px 25px rgba(167, 139, 250, 0.35);
+      transition: 0.25s ease;
+    }
+
+    .party-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 14px 30px rgba(167, 139, 250, 0.45);
+    }
+
+    .party-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #facc15);
+      color: #111827;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.45);
+    }
+
+    .timer-panel {
+      margin-top: -10px;
+      margin-bottom: 30px;
+    }
+
+    .live-timer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .live-timer-card {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.25s ease;
+    }
+
+    .live-timer-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.14);
+    }
+
+    .live-timer-card h3 {
+      color: #c4b5fd;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .live-timer-card p {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+.envelope-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 150px;
+  height: 110px;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+/* Лист */
+.letter-paper {
+  position: absolute;
+  left: 50%;
+  top: 42px;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 66px;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  color: #111827;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  z-index: 2;
+  transition: top 0.9s ease, transform 0.9s ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+  border: 2px solid rgba(255,255,255,0.85);
+}
+
+/* Основа конверта */
+.envelope-body {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 78px;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  border-radius: 0 0 16px 16px;
+  z-index: 3;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Нижній трикутник спереду (щоб конверт виглядав справжнім) */
+.envelope-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #fbbf24, #fb923c);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  z-index: 4;
+}
+
+/* Клапан */
+.envelope-flap {
+  position: absolute;
+  top: 25%;
+  width: 100%;
+  height: 68px;
+  background: linear-gradient(135deg, #facc15, #fb7185);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  z-index: 2;
+  transition: transform 0.9s ease;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter-paper {
+  top: -24px;
+  transform: translateX(-50%) translateY(-34px);
+}
+
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1200;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 18px;
+      border-radius: 4px;
+      opacity: 0.9;
+      animation: confettiFall linear forwards;
+    }
+
+    .firework {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: boom 1.2s ease-out forwards;
+      box-shadow:
+        0 -40px 0 0 currentColor,
+        28px -28px 0 0 currentColor,
+        40px 0 0 0 currentColor,
+        28px 28px 0 0 currentColor,
+        0 40px 0 0 currentColor,
+        -28px 28px 0 0 currentColor,
+        -40px 0 0 0 currentColor,
+        -28px -28px 0 0 currentColor,
+        0 -58px 0 0 currentColor,
+        41px -41px 0 0 currentColor,
+        58px 0 0 0 currentColor,
+        41px 41px 0 0 currentColor,
+        0 58px 0 0 currentColor,
+        -41px 41px 0 0 currentColor,
+        -58px 0 0 0 currentColor,
+        -41px -41px 0 0 currentColor;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes boom {
+      0% {
+        transform: scale(0.2);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    body.party-mode {
+      filter: saturate(1.2) brightness(1.06);
+    }
+
+    body.party-mode .container {
+      animation: partyPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes partyPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.005);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .panel, .choice-card, .age-card {
+        padding: 18px;
+      }
+
+      .letter {
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+
+      .poem {
+        font-size: 1rem;
+      }
+
+      .music-btn {
+        top: 12px;
+        right: 12px;
+        padding: 10px 14px;
+        font-size: 0.82rem;
+      }
+
+      .party-btn {
+        top: 62px;
+        right: 12px;
+        padding: 10px 14px;
+        font-size: 0.82rem;
+      }
+
+      .live-timer-card p {
+        font-size: 1.6rem;
+      }
+
+      .envelope {
+        width: 125px;
+        height: 95px;
+      }
+
+      .envelope-body {
+        height: 68px;
+      }
+
+      .envelope-flap {
+        height: 58px;
+      }
+
+      .letter-paper {
+        width: 82px;
+        height: 58px;
+        font-size: 1.7rem;
+        top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="sparkles" id="sparkles"></div>
+  <div id="confettiContainer" class="confetti-container"></div>
+   <button id="musicToggle" class="music-btn" onclick="toggleMusicManual()">🎵 Увімкнути музику</button>
+     <!-- Кнопка святкового режиму -->
+  <button id="partyToggle" class="party-btn" onclick="togglePartyMode()">🌟 Святковий режим</button>
+
+  <!-- Аудіо -->
+  <audio id="bgMusic" src="deti-online.com_-_happy-birthday-to-you.mp3"></audio>
+
+  <!-- Пропозиція увімкнути музику після фактів -->
+  <div id="musicPrompt" class="music-prompt hidden">
+    <div class="music-prompt-box">
+      <h3>🎶 Хочеш увімкнути святкову музику?</h3>
+      <p>Ти вже переглянув факти, тож тепер можна додати атмосфери 😎</p>
+      <div class="music-prompt-buttons">
+        <button class="btn" onclick="acceptPromptMusic()">Увімкнути</button>
+        <button class="btn secondary" onclick="closeMusicPrompt()">Пізніше</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="badge">🎂 21.03.2026 • Особливий день для Артема</div>
+      <h1>З Днем Народження, <span class="highlight">Артем!</span> 🎉</h1>
+      <p class="subtitle">
+        Сьогодні тобі виповнюється <span class="highlight">14 років</span> —
+        це вже не просто цифра, а цілий новий рівень життя:
+        більше сили, більше характеру, більше спогадів і ще більше крутих моментів попереду!
+      </p>
+    </section>
+
+    <section class="age-cards">
+      <div class="age-card">
+        <h3>🎈 Вік у роках</h3>
+        <p>14 років</p>
+      </div>
+      <div class="age-card">
+        <h3>⏰ Приблизно у годинах</h3>
+        <p>122 712</p>
+      </div>
+      <div class="age-card">
+        <h3>⚡ Приблизно у секундах</h3>
+        <p>441 763 200</p>
+      </div>
+      <div class="age-card">
+        <h3>🔥 Новий рівень</h3>
+        <p>Level 14</p>
+      </div>
+    </section>
+        <section class="panel timer-panel">
+      <h2>⏳ Артему вже...</h2>
+      <p class="lead">Час іде, легенда росте 😎</p>
+
+      <div class="live-timer-grid">
+        <div class="live-timer-card">
+          <h3>📅 Днів</h3>
+          <p id="daysLive">0</p>
+        </div>
+        <div class="live-timer-card">
+          <h3>⏰ Годин</h3>
+          <p id="hoursLive">0</p>
+        </div>
+        <div class="live-timer-card">
+          <h3>🕒 Хвилин</h3>
+          <p id="minutesLive">0</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mainSelection" class="selection">
+        <div class="choice-card">
+            <div class="envelope-wrap" onclick="openCongrats()">
+                <div class="envelope" id="envelopeAnim">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body"></div>
+                    <div class="letter-paper">💌</div>
+                </div>
+          </div>
+
+          <h2>Відкрити привітання</h2>
+          <p>
+            Спочатку відкрий головне — щирі, теплі та красиві слова для Артема
+            в його особливий день.
+          </p>
+          <button class="btn" onclick="openCongrats()">Відкрити конверт</button>
+       </div>
+
+      <div class="choice-card">
+        <span class="emoji">🔒</span>
+        <h2>Цікаві факти про 14 років</h2>
+        <p>
+          Тут зібрано 10 цікавих фактів про 14-річного підлітка,
+          але спочатку потрібно прочитати привітання 😉
+        </p>
+        <button class="btn locked" onclick="tryFacts()">Переглянути факти</button>
+        <div id="warningBox" class="warning-box hidden">Спочатку привітання 💌</div>
+      </div>
+    </section>
+
+    <section id="congratsPanel" class="panel hidden">
+      <h2>💌 Щире привітання для Артема</h2>
+      <p class="lead">
+        Найголовніше в цей день — не просто слова, а емоції, які запам’ятаються.
+      </p>
+
+      <div class="letter">
+        <p><strong>Артеме, з Днем Народження тебе! 🎉</strong></p>
+
+        <p>
+          Сьогодні тобі вже <strong>14 років</strong>, і це справді крутий вік.
+          Ти вже не малий, але ще й попереду в тебе величезна купа можливостей,
+          пригод, перемог, веселих моментів і незабутніх історій.
+        </p>
+
+        <p>
+          Бажаю тобі завжди залишатися сильним, впевненим у собі, веселим,
+          справжнім і надійним другом. Нехай у тебе буде багато енергії,
+          крутих ідей, щирих людей поруч і справжнього кайфу від життя.
+        </p>
+
+        <p>
+          Нехай навчання дається легше, мрії стають ближчими,
+          а кожен новий день приносить щось хороше:
+          сміх, радість, перемоги, нові знайомства, прикольні спогади
+          та моменти, які захочеться згадувати ще дуже довго.
+        </p>
+
+        <p>
+          Бажаю тобі здоров’я, міцних нервів, удачі в усьому,
+          щоб гроші колись липли до тебе, як магніт,
+          а всі труднощі розліталися в різні боки ще до того,
+          як встигнуть тебе дістати 😎
+        </p>
+
+        <p>
+          Нехай у твоєму житті буде більше щастя, ніж проблем,
+          більше приводів для радості, ніж для суму,
+          більше перемог, ніж поразок,
+          і щоб кожен твій новий рік був кращим за попередній.
+        </p>
+
+        <p>
+          Ти вже реально <strong>дорослішаєш</strong>,
+          стаєш сильнішим, розумнішим і впевненішим.
+          Тому бажаю тобі не втрачати свій характер,
+          вірити в себе, не здаватися, навіть якщо щось не виходить,
+          і сміливо йти до того, чого ти хочеш.
+        </p>
+
+        <p>
+          <strong>З Днем Народження, Артем!</strong><br>
+          Нехай твої 14 років будуть максимально яскравими,
+          веселими, легендарними та наповненими моментами,
+          які реально хочеться проживати ще і ще! 🔥
+        </p>
+      </div>
+
+      <div class="back-wrap">
+        <button class="btn secondary" onclick="backToMenu()">⬅ Назад</button>
+      </div>
+      <p class="footer-note">Після відкриття привітання факти стануть доступними ✨</p>
+    </section>
+
+    <section id="factsPanel" class="panel hidden">
+      <h2>🔓 10 цікавих фактів про 14-річний вік</h2>
+      <p class="lead">
+        Після привітання відкривається новий розділ — цікаві факти про цей крутий вік!
+      </p>
+
+      <div class="facts-grid">
+        <div class="fact">
+          <h4>1. 14 років — це серйозний рубіж</h4>
+          <p>
+            У 14 років підліток вже набагато краще розуміє себе,
+            свої вподобання, характер і те, що йому реально подобається.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>2. Мозок дуже активно розвивається</h4>
+          <p>
+            У цьому віці активно формується логіка, самостійність,
+            вміння приймати рішення та навіть почуття гумору стає “своїм стилем”.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>3. 14 років — вік швидких змін</h4>
+          <p>
+            За один рік можна дуже сильно змінитися:
+            вирости, стати сильнішим, впевненішим і навіть повністю змінити свої інтереси.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>4. Саме зараз формуються великі мрії</h4>
+          <p>
+            У 14 років багато хто починає серйозніше думати,
+            ким хоче бути в майбутньому і що хоче вміти.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>5. Друзі стають дуже важливими</h4>
+          <p>
+            У цьому віці дружба відчувається особливо сильно,
+            а спільні приколи, ігри та спогади реально запам’ятовуються на роки.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>6. Енергії часто більше, ніж у дорослих</h4>
+          <p>
+            14-річні можуть одночасно вчитися, гуляти, грати,
+            сміятися до ночі й усе одно мати сили на нові пригоди 😄
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>7. Це вік “нового рівня”</h4>
+          <p>
+            14 років можна вважати як новий рівень у грі:
+            старі навички вже є, а попереду відкриваються нові можливості.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>8. Власний стиль стає помітнішим</h4>
+          <p>
+            Саме в цьому віці людина часто починає сильніше проявляти себе:
+            у музиці, одязі, жартах, іграх, хобі та спілкуванні.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>9. Спогади цього віку дуже цінні</h4>
+          <p>
+            Багато моментів із 14 років потім згадуються як одні з найсмішніших,
+            найтепліших і найатмосферніших у житті.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h4>10. У 14 все тільки починається</h4>
+          <p>
+            Попереду ще стільки всього: нові цілі, нові перемоги,
+            нові друзі, нові досягнення і просто купа крутих історій.
+          </p>
+        </div>
+      </div>
+
+      <div class="poem">
+Сонце світить наче срака,
+у дворі насрав собака,
+бобік жучку десь їбе.
+З днем народженням тебе!
+      </div>
+
+      <div class="back-wrap">
+        <button class="btn secondary" onclick="backToMenu()">⬅ Назад</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+let congratsOpened = false;
+let musicMode = "off"; // off | loop | once
+let cameFromFacts = false;
+let partyMode = false;
+let partyConfettiInterval = null;
+
+    function openCongrats() {
+      const envelope = document.getElementById("envelopeAnim");
+
+      if (envelope && !envelope.classList.contains("open")) {
+        envelope.classList.add("open");
+      }
+
+      launchCelebration();
+
+      setTimeout(() => {
+        document.getElementById("mainSelection").classList.add("hidden");
+        document.getElementById("factsPanel").classList.add("hidden");
+        document.getElementById("congratsPanel").classList.remove("hidden");
+
+        congratsOpened = true;
+
+        // Після відкриття привітання кнопка фактів "розблокується"
+        const factsBtn = document.querySelector(".btn.locked");
+        if (factsBtn) {
+          factsBtn.classList.remove("locked");
+          factsBtn.classList.add("secondary");
+          factsBtn.textContent = "Переглянути факти";
+        }
+      }, 900);
+    }
+
+    function tryFacts() {
+      const warning = document.getElementById("warningBox");
+
+      if (!congratsOpened) {
+        warning.classList.remove("hidden");
+        setTimeout(() => {
+          warning.classList.add("hidden");
+        }, 2200);
+        return;
+      }
+
+      document.getElementById("mainSelection").classList.add("hidden");
+      document.getElementById("congratsPanel").classList.add("hidden");
+      document.getElementById("factsPanel").classList.remove("hidden");
+    }
+
+    function backToMenu() {
+      const factsPanelVisible = !document.getElementById("factsPanel").classList.contains("hidden");
+
+      document.getElementById("congratsPanel").classList.add("hidden");
+      document.getElementById("factsPanel").classList.add("hidden");
+      document.getElementById("mainSelection").classList.remove("hidden");
+
+      // Якщо повернулись саме ПІСЛЯ ФАКТІВ — показати пропозицію музики
+      if (factsPanelVisible) {
+        cameFromFacts = true;
+
+        // Пропозицію показуємо тільки якщо музика зараз вимкнена
+        if (musicMode === "off") {
+          setTimeout(() => {
+            document.getElementById("musicPrompt").classList.remove("hidden");
+          }, 400);
+        }
+      }
+    }
+
+    // Красиві "іскорки"
+    const sparklesContainer = document.getElementById("sparkles");
+
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement("div");
+      s.classList.add("sparkle");
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = (6 + Math.random() * 8) + "s";
+      s.style.animationDelay = (Math.random() * 8) + "s";
+      s.style.opacity = Math.random();
+      s.style.transform = `scale(${0.5 + Math.random()})`;
+      sparklesContainer.appendChild(s);
+    }
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicPrompt = document.getElementById("musicPrompt");
+
+    function updateMusicButton() {
+      if (musicMode === "off") {
+        musicToggle.textContent = "🎵 Увімкнути музику";
+        musicToggle.classList.remove("playing");
+      } else {
+        musicToggle.textContent = "⏹ Вимкнути музику";
+        musicToggle.classList.add("playing");
+      }
+    }
+
+    function stopMusic() {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      bgMusic.loop = false;
+      musicMode = "off";
+      updateMusicButton();
+    }
+
+    function playLoopMusic() {
+      bgMusic.loop = true;
+      musicMode = "loop";
+      bgMusic.currentTime = 0;
+      bgMusic.play();
+      updateMusicButton();
+    }
+
+    function playOnceMusic() {
+      bgMusic.loop = false;
+      musicMode = "once";
+      bgMusic.currentTime = 0;
+      bgMusic.play();
+      updateMusicButton();
+    }
+
+    function toggleMusicManual() {
+      if (musicMode === "off") {
+        // Якщо людина сама увімкнула музику — вона грає по колу
+        playLoopMusic();
+      } else {
+        stopMusic();
+      }
+    }
+
+    function acceptPromptMusic() {
+      closeMusicPrompt();
+
+      // Після фактів через пропозицію — грає тільки 1 раз
+      if (musicMode === "off") {
+        playOnceMusic();
+      }
+    }
+
+    function closeMusicPrompt() {
+      musicPrompt.classList.add("hidden");
+    }
+
+    bgMusic.addEventListener("ended", () => {
+      // Якщо музика була включена через пропозицію після фактів
+      if (musicMode === "once") {
+        stopMusic();
+      }
+    });
+
+        updateMusicButton();
+
+    const confettiContainer = document.getElementById("confettiContainer");
+    const partyToggle = document.getElementById("partyToggle");
+
+    function launchConfetti() {
+      const colors = ["#facc15", "#fb7185", "#60a5fa", "#34d399", "#c084fc", "#f97316"];
+
+      for (let i = 0; i < 70; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti-piece");
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = (-10 - Math.random() * 20) + "vh";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2.5 + Math.random() * 2.5) + "s";
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        confettiContainer.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 5500);
+      }
+    }
+
+    function launchFireworks() {
+      const colors = ["#facc15", "#fb7185", "#60a5fa", "#34d399", "#c084fc", "#ffffff"];
+
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const fw = document.createElement("div");
+          fw.classList.add("firework");
+          fw.style.left = (15 + Math.random() * 70) + "vw";
+          fw.style.top = (15 + Math.random() * 45) + "vh";
+          fw.style.color = colors[Math.floor(Math.random() * colors.length)];
+          confettiContainer.appendChild(fw);
+
+          setTimeout(() => {
+            fw.remove();
+          }, 1300);
+        }, i * 220);
+      }
+    }
+
+    function launchCelebration() {
+      launchConfetti();
+      launchFireworks();
+    }
+    function startPartyConfetti() {
+  if (partyConfettiInterval) return;
+
+  partyConfettiInterval = setInterval(() => {
+    if (partyMode) {
+      launchConfetti();
+    }
+  }, 1800);
+}
+
+function stopPartyConfetti() {
+  if (partyConfettiInterval) {
+    clearInterval(partyConfettiInterval);
+    partyConfettiInterval = null;
+  }
+}
+
+    function togglePartyMode() {
+  partyMode = !partyMode;
+
+  if (partyMode) {
+    document.body.classList.add("party-mode");
+    partyToggle.classList.add("active");
+    partyToggle.textContent = "✨ Святковий режим: УВІМК";
+
+    launchCelebration();
+    startPartyConfetti();
+
+    // Якщо музика вимкнена — запропонувати увімкнути
+    if (musicMode === "off") {
+      setTimeout(() => {
+        document.getElementById("musicPrompt").classList.remove("hidden");
+      }, 500);
+    }
+
+  } else {
+    document.body.classList.remove("party-mode");
+    partyToggle.classList.remove("active");
+    partyToggle.textContent = "🌟 Святковий режим";
+    stopPartyConfetti();
+  }
+}
+
+    function updateLiveTimer() {
+      // Приклад: 21.03.2012 00:00:00
+      // Якщо треба іншу дату народження — зміни тут
+      const birthDate = new Date("2012-03-21T00:00:00");
+      const now = new Date();
+
+      const diffMs = now - birthDate;
+
+      const totalMinutes = Math.floor(diffMs / (1000 * 60));
+      const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      document.getElementById("daysLive").textContent = totalDays.toLocaleString("uk-UA");
+      document.getElementById("hoursLive").textContent = totalHours.toLocaleString("uk-UA");
+      document.getElementById("minutesLive").textContent = totalMinutes.toLocaleString("uk-UA");
+    }
+
+    updateLiveTimer();
+    setInterval(updateLiveTimer, 60000);
+  </script>
+</body>
+</html>
